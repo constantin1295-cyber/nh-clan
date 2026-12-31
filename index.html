@@ -5,15 +5,39 @@
 :root{color-scheme:dark}body{margin:0;background:#10182b;color:#eef1f8;font:18px/1.55 system-ui,sans-serif}
 main{max-width:640px;margin:0 auto;padding:48px 24px}h1{font-size:34px;margin:0 0 6px}p{margin:0 0 16px}
 ol{padding-left:26px}li{margin:0 0 22px}.btn{display:inline-block;margin-top:10px;padding:13px 24px;border-radius:10px;font-weight:700;text-decoration:none;color:#fff;background:#c92a2a}
-.go{background:#2b6cb0}kbd{background:#25304d;border-radius:5px;padding:2px 7px;font:inherit;font-size:16px}.note{color:#b4bed4;font-size:16px;border-top:1px solid #2c3858;padding-top:20px}
+.go{background:#2b6cb0}kbd{background:#25304d;border-radius:5px;padding:2px 7px;font:inherit;font-size:16px}.tabs{display:flex;gap:8px;margin:0 0 22px}.tabs button{flex:1;padding:11px;border-radius:10px;border:1px solid #2c3858;background:#18233d;color:#b4bed4;font:inherit;font-weight:700}.tabs button.on{background:#2b6cb0;color:#fff;border-color:#2b6cb0}button.btn{border:0;font:inherit;font-weight:700}#ok{color:#7fe0a0;font-weight:700}textarea{display:block;width:100%;box-sizing:border-box;margin-top:12px;background:#18233d;color:#8794b3;border:1px solid #2c3858;border-radius:8px;font:12px monospace;padding:8px}.note2{color:#b4bed4;font-size:16px}.note{color:#b4bed4;font-size:16px;border-top:1px solid #2c3858;padding-top:20px}
 </style></head><body><main>
-<h1>NH Clan</h1><p>Auto clan attack for Ninja Horizon. Works until Thursday, 28 January 2027 at 04:02.</p>
+<h1>NH Clan</h1><p>Auto clan attack for Ninja Horizon. Works until Saturday, 30 January 2027 at 14:16.</p>
+<div class="tabs"><button id="tI" type="button">iPhone / iPad</button><button id="tM" type="button">Mac / PC</button></div>
+<section id="ios">
+<ol>
+<li>Tap this button. It copies the NH Clan code.<br><button class="btn" id="copy" type="button">Copy code</button><span id="ok"></span>
+<textarea id="code" readonly rows="3">javascript:(function(){if(!/(^|\.)ninjahorizon\.com$/.test(location.hostname)){alert('Open Ninja Horizon first, then click NH Clan.');return}var s=document.createElement('script');s.src='https://constantin1295-cyber.github.io/nh-clan/clan.js?t='+Date.now();s.onerror=function(){alert('NH Clan could not load. Check your internet and try again.')};document.head.appendChild(s)})()</textarea></li>
+<li>Save this page as a bookmark: tap <b>Share</b>, then <b>Add Bookmark</b>, then <b>Save</b>.</li>
+<li>Open <b>Bookmarks</b>, tap <b>Edit</b>, tap the bookmark you just saved. Name it <b>NH Clan</b>. Delete the address, paste the code there, tap <b>Done</b>. You only do steps 1 to 3 once.</li>
+<li>Open the game in Safari and log in.<br><a class="btn go" href="https://ninjahorizon.com/play?ref=286">Open Ninja Horizon</a></li>
+<li>When you are in the game, tap the address bar, type <b>NH Clan</b> and tap the bookmark in the list. The panel appears.</li>
+</ol>
+<p class="note2">Use Safari. Turn the phone sideways for more room.</p>
+</section>
+<section id="mac">
 <ol>
 <li>Show the Favourites bar in Safari: <kbd>Shift</kbd> <kbd>⌘</kbd> <kbd>B</kbd></li>
 <li>Drag this button onto the Favourites bar. You only do this once.<br><a class="btn" id="mark" href="javascript:(function(){if(!/(^|\.)ninjahorizon\.com$/.test(location.hostname)){alert('Open Ninja Horizon first, then click NH Clan.');return}var s=document.createElement('script');s.src='https://constantin1295-cyber.github.io/nh-clan/clan.js?t='+Date.now();s.onerror=function(){alert('NH Clan could not load. Check your internet and try again.')};document.head.appendChild(s)})()">NH Clan</a></li>
 <li>Open the game and log in.<br><a class="btn go" href="https://ninjahorizon.com/play?ref=286" target="_blank" rel="noopener">Open Ninja Horizon</a></li>
 <li>When you are in the game, click <b>NH Clan</b> in the Favourites bar. The panel appears on the right.</li>
 </ol>
-<div class="note"><p>If the game page reloads, click NH Clan again.</p><p>Keep the game tab in front while it attacks. Safari slows down hidden tabs.</p><p>If the game shows a NINJA CHECK, answer it yourself.</p><p>Refill is off at first. If you turn it on, it uses your own onigiri or tokens.</p><p>This is a fan-made helper, not an official Ninja Horizon page.</p></div>
-</main><script>document.getElementById('mark').addEventListener('click',function(e){e.preventDefault();alert('Drag this button onto your Favourites bar. Do not click it here.')})</script>
+</section>
+<div class="note"><p>If the game page reloads, start NH Clan again.</p><p>Keep the game in front while it attacks. Safari slows down hidden tabs.</p><p>If the game shows a NINJA CHECK, answer it yourself.</p><p>Refill is off at first. If you turn it on, it uses your own onigiri or tokens.</p><p>This is a fan-made helper, not an official Ninja Horizon page.</p></div>
+</main><script>
+(function(){var $=function(i){return document.getElementById(i)};
+var ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function show(i){$('ios').hidden=!i;$('mac').hidden=i;$('tI').className=i?'on':'';$('tM').className=i?'':'on'}
+$('tI').onclick=function(){show(true)};$('tM').onclick=function(){show(false)};show(ios);
+$('mark').addEventListener('click',function(e){e.preventDefault();alert('Drag this button onto your Favourites bar. Do not click it here.')});
+$('copy').onclick=function(){var t=$('code');function done(){$('ok').textContent=' Copied'}
+function old(){t.focus();t.select();t.setSelectionRange(0,t.value.length);try{document.execCommand('copy');done()}catch(e){$('ok').textContent=' Hold the text below and choose Copy'}}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t.value).then(done,old)}else old()};
+})();
+</script>
 </body></html>
