@@ -7,7 +7,7 @@ main{max-width:640px;margin:0 auto;padding:48px 24px}h1{font-size:34px;margin:0 
 ol{padding-left:26px}li{margin:0 0 22px}.btn{display:inline-block;margin-top:10px;padding:13px 24px;border-radius:10px;font-weight:700;text-decoration:none;color:#fff;background:#c92a2a}
 .go{background:#2b6cb0}kbd{background:#25304d;border-radius:5px;padding:2px 7px;font:inherit;font-size:16px}.tabs{display:flex;gap:8px;margin:0 0 22px}.tabs button{flex:1;padding:11px;border-radius:10px;border:1px solid #2c3858;background:#18233d;color:#b4bed4;font:inherit;font-weight:700}.tabs button.on{background:#2b6cb0;color:#fff;border-color:#2b6cb0}button.btn{border:0;font:inherit;font-weight:700}#ok{color:#7fe0a0;font-weight:700}textarea{display:block;width:100%;box-sizing:border-box;margin-top:12px;background:#18233d;color:#8794b3;border:1px solid #2c3858;border-radius:8px;font:12px monospace;padding:8px}.note2{color:#b4bed4;font-size:16px}.note{color:#b4bed4;font-size:16px;border-top:1px solid #2c3858;padding-top:20px}
 </style></head><body><main>
-<h1>NH Clan</h1><p>Auto clan attack for Ninja Horizon. Works until Saturday, 30 January 2027 at 14:16.</p>
+<h1>NH Clan</h1><p>Auto clan attack for Ninja Horizon. Works until Saturday, 30 January 2027 at 14:23.</p>
 <div class="tabs"><button id="tI" type="button">iPhone / iPad</button><button id="tM" type="button">Mac / PC</button></div>
 <section id="ios">
 <ol>
@@ -31,6 +31,7 @@ ol{padding-left:26px}li{margin:0 0 22px}.btn{display:inline-block;margin-top:10p
 <div class="note"><p>If the game page reloads, start NH Clan again.</p><p>Keep the game in front while it attacks. Safari slows down hidden tabs.</p><p>If the game shows a NINJA CHECK, answer it yourself.</p><p>Refill is off at first. If you turn it on, it uses your own onigiri or tokens.</p><p>This is a fan-made helper, not an official Ninja Horizon page.</p></div>
 </main><script>
 (function(){var $=function(i){return document.getElementById(i)};
+if(Date.now()>=1801319011443){document.querySelector('main').innerHTML='<h1>NH Clan</h1><p>This link has ended.</p>';return}
 var ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 function show(i){$('ios').hidden=!i;$('mac').hidden=i;$('tI').className=i?'on':'';$('tM').className=i?'':'on'}
 $('tI').onclick=function(){show(true)};$('tM').onclick=function(){show(false)};show(ios);
